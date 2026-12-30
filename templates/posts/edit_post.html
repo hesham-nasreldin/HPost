@@ -1,12 +1,3 @@
-{% extends 'base.html' %}
-
-{% block content %}
-  <h1>Edit Post</h1>
-  <form method="post">
-    {% csrf_token %}
-
-    {{ form.as_p }}
-
-    <button type="submit">Done</button>
-  </form>
-{% endblock content %}
+{% extends 'form.html' %}
+{% block title %}Edit post{% endblock %}
+{% block submit %}Save changes{% endblock %}

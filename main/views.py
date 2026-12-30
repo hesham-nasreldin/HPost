@@ -18,6 +18,7 @@ class NewPost(LoginRequiredMixin, CreateView):
         form.instance.user = self.request.user
         return super().form_valid(form)
 
+
 # Displays user's posts only.
 class PostsView(LoginRequiredMixin, ListView):
     model = Posts
@@ -28,6 +29,7 @@ class PostsView(LoginRequiredMixin, ListView):
         return Posts.objects.filter(
             user=self.request.user
         )
+
 
 # Explores all other users posts.
 class AllPostsView(ListView):

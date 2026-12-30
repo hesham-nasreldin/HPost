@@ -1,22 +1,29 @@
 {% extends 'base.html' %}
-
 {% block content %}
-  <h1>Posts</h1>
-
+  <h1 class="mb-4">{% block title %}My posts{% endblock %}</h1>
   {% for post in posts %}
-    <div class="post">
-      <h2>{{ post.title }}</h2>
-      <p>{{ post.content }}</p>
-      <span>Posted By: {{ post.user.username }}</span>
-      <span>Published: {{ post.created_at }}</span>
-      {% if post.user == request.user %}
-        <a href="{% url 'delete-post' post.pk %}">Delete</a>
-        <a href="{% url 'edit-post' post.pk%}">Edit</a>
+    <article class="glass p-4 mb-4">
+      <header class="d-flex gap-3 align-items-center mb-3">
+        <span class="mark flex-shrink-0" aria-hidden="true">{{ post.user.username|first|upper }}</span>
+        <div>
+          <strong>{{ post.user.username }}</strong>
+          {% if post.user == user and user.profile.tag_name %}@{{ user.profile.tag_name }}{% endif %}
+          <time class="d-block small" datetime="{{ post.created_at|date:'c' }}">{{ post.created_at }}</time>
+        </div>
+      </header>
+      <h2 class="h4 fw-bold">{{ post.title }}</h2>
+      {{ post.content|linebreaks }}
+      {% if post.user == user %}
+        <footer class="d-flex gap-2 border-top pt-3">
+          <a class="btn btn-light btn-sm" href="{% url 'edit-post' post.pk %}">Edit</a>
+          <a class="btn btn-light btn-sm text-danger" href="{% url 'delete-post' post.pk %}">Delete</a>
+        </footer>
       {% endif %}
-    </div>
-
+    </article>
   {% empty %}
-    <p>You haven't created any posts</p>
-    <a href="{% url 'new-post' %}">New Post</a>
+    <section class="glass text-center p-5">
+      <p>{% block empty %}You haven’t written any posts yet.{% endblock %}</p>
+      <a class="btn btn-primary" href="{% url 'new-post' %}">Write a post</a>
+    </section>
   {% endfor %}
-{% endblock content %}
+{% endblock %}
